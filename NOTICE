@@ -1,0 +1,13 @@
+ComfyUI-Model-Converters
+Copyright 2026 lovemachine100
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This license covers the source code in this repository only. It does not cover
+the model weights the nodes download, or the files the nodes produce from them.
+Those remain under the original model licenses (see README.md).
+
+converters/iris360.py: the names of the time_in and modulation keys and of the
+".scale" norm parameters follow, in reverse, the table in
+convert_flux2_transformer_checkpoint_to_diffusers from Hugging Face diffusers
+(Copyright 2025 The HuggingFace Inc. team, Apache License 2.0).
