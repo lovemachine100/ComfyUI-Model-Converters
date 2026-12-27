@@ -1,6 +1,6 @@
 [project]
 name = "comfyui-model-converters"
-description = "Nodes that download original model weights and convert them to the layout ComfyUI loads (iris-360, LongCat-Video-Avatar 1.6, MTVEdit-H3)."
+description = "Nodes that download original model weights and convert them to the layout ComfyUI loads (iris-360, LongCat-Video-Avatar 1.6, MTVEdit-H3, Drama 3 fine-tunes)."
 version = "0.1.0"
 license = { file = "LICENSE" }
 dependencies = []

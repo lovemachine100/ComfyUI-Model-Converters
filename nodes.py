@@ -5,7 +5,7 @@ import os
 import comfy.utils
 
 from . import common
-from .converters import iris360, longcat_avatar16, mtvedit_h3
+from .converters import drama3, iris360, longcat_avatar16, mtvedit_h3
 
 CATEGORY = "model converters"
 COMMON_INPUTS = {
@@ -95,12 +95,29 @@ class ConvertMTVEditH3(_Base):
                          fn=mtvedit_h3.convert, download=download, overwrite=overwrite, delete_source=delete_source)
 
 
+class ConvertDrama3(_Base):
+    DESCRIPTION = ("Drama 3 fine-tune shards (Hugging Face) -> one file for ComfyUI-Drama3. Runs the convert.py of the installed "
+                   "ComfyUI-Drama3 pack as a separate process. About 40 GB download, 40 GB output, 40 GB RAM.")
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {"variant": (list(drama3.VARIANTS),), **COMMON_INPUTS}}
+
+    def run(self, variant, download, overwrite, delete_source):
+        v = drama3.VARIANTS[variant]
+        return self._run(name=variant, repo_id=v["repo_id"], revision=v["revision"], files=v["files"],
+                         src_arg="", kind="diffusion_models", output=v["output"], need_bytes=v["bytes"],
+                         fn=drama3.convert, download=download, overwrite=overwrite, delete_source=delete_source)
+
+
 NODE_CLASS_MAPPINGS = {
+    "ModelConvertDrama3": ConvertDrama3,
     "ModelConvertIris360": ConvertIris360,
     "ModelConvertLongCatAvatar16": ConvertLongCatAvatar16,
     "ModelConvertMTVEditH3": ConvertMTVEditH3,
 }
 NODE_DISPLAY_NAME_MAPPINGS = {
+    "ModelConvertDrama3": "Convert Drama 3 fine-tune (HF shards -> ComfyUI-Drama3)",
     "ModelConvertIris360": "Convert iris-360 (diffusers -> ComfyUI)",
     "ModelConvertLongCatAvatar16": "Convert LongCat-Video-Avatar 1.6 (official -> ComfyUI)",
     "ModelConvertMTVEditH3": "Convert MTVEdit-H3 LoRA (diffusers -> ComfyUI)",
